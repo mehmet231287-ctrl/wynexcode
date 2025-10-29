@@ -1,0 +1,202 @@
+[
+    {
+        "kodlar": {
+            "40 Komutlu Bot Altyapısı": {
+                "isim": "40 Komutlu Bot Altyapısı",
+                "id": "wlKYAjyEy5",
+                "desc": "40 komutlu bot altyapısı",
+                "modules": [
+                    "discord.js"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/890626326350946364/cb99d5385beab5a8ae107214ab55009f.png",
+                "main_code": "https://glitch.com/edit/#!/darksidecodealtyapi?path=ayarlar.json%3A3%3A14 ",
+                "komutlar_code": "https://glitch.com/edit/#!/darksidecodealtyapi?path=ayarlar.json%3A3%3A14",
+                "kod_rank": "hazir",
+                "k_adi": "Zuziâ RodzeN",
+                "date": "1/7/2023"
+            },
+            "Wynex Code Moderasyon Bot Altyapısı": {
+                "isim": "Wynex Code Moderasyon Bot Altyapısı",
+                "id": "ZLOUg2xX25",
+                "desc": "Moderasyon Bot Altyapı!",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "https://glitch.com/edit/#!/darkside-code-moderasyon-bto?path=komutlar%2FBan.js%3A1%3A0",
+                "komutlar_code": "https://glitch.com/edit/#!/darkside-code-moderasyon-bto?path=komutlar%2FBan.js%3A1%3A0",
+                "kod_rank": "hazir",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Wynex Code Eğlence Bot Altyapısı": {
+                "isim": "Wynex Code Eğlence Bot Altyapısı",
+                "id": "k846Ju7dFN",
+                "desc": "Eğlence Bot Altyapısı",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "https://glitch.com/edit/#!/darksidecode-eglence?path=komutlar%2Fyard%C4%B1m.js%3A12%3A23",
+                "komutlar_code": "https://glitch.com/edit/#!/darksidecode-eglence?path=komutlar%2Fyard%C4%B1m.js%3A12%3A23",
+                "kod_rank": "hazir",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Wynex Code Guard Bot Altyapısı!": {
+                "isim": "Wynex Code Guard Bot Altyapısı!",
+                "id": "xmqC9hIePo",
+                "desc": "Guard BOT Altyapısı",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "https://glitch.com/edit/#!/darkside-code-?path=bot.js%3A125%3A257",
+                "komutlar_code": "https://glitch.com/edit/#!/darkside-code-?path=bot.js%3A125%3A257",
+                "kod_rank": "hazir",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "deneme": {
+                "isim": "deneme",
+                "id": "HgnEFWwCMx",
+                "desc": "eqweqwqew",
+                "modules": [
+                    "eqweqweqw"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "ewqewqewqweqwqeeqw",
+                "komutlar_code": "qweeqwwqewqe",
+                "kod_rank": "hazir",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Wynex Code 50 komutlu altyapı": {
+                "isim": "Wynex Code 50 komutlu altyapı",
+                "id": "3gYufHpXVW",
+                "desc": "50 komutlu bot altyapısı",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/890626326350946364/cb99d5385beab5a8ae107214ab55009f.png",
+                "main_code": "https://glitch.com/edit/#!/50komutludarksidecode?path=ayarlar.json%3A5%3A1",
+                "komutlar_code": "https://glitch.com/edit/#!/50komutludarksidecode?path=ayarlar.json%3A5%3A1",
+                "kod_rank": "hazir",
+                "k_adi": "Zuziâ RodzeN",
+                "date": "1/7/2023"
+            },
+            "Resim Apisi": {
+                "isim": "Resim Apisi",
+                "id": "2e1uV51MBJ",
+                "desc": "Resim Apisi",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "https://replit.com/@Wynex/api?v=1",
+                "komutlar_code": "https://replit.com/@Wynex/api?v=1",
+                "kod_rank": "hazir",
+                "k_adi": "Wâsty ★",
+                "date": "1/26/2023"
+            },
+            "Aoi": {
+                "isim": "Aoi.js Müzik Botu Altyapısı",
+                "id": "AxdX4XFxkA",
+                "desc": "Aoi.js Müzik Bot",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "https://replit.com/@Wynex/aoijs-muzik-botu?v=1",
+                "komutlar_code": "https://replit.com/@Wynex/aoijs-muzik-botu?v=1",
+                "kod_rank": "hazir",
+                "k_adi": "Wâsty ★",
+                "date": "1/31/2023"
+            },
+            "Özel url bug": {
+                "isim": "Özel url bug",
+                "id": "eurv5OnCMR",
+                "desc": "zel urul bug",
+                "modules": [
+                    "yok özel url bug bro alla alal"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "hopp wynex url bug discοrd.gg/wynexcode ||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​|| https://discord.gg/ScaZMG4g",
+                "komutlar_code": "hopp wynex url bug discοrd.gg/wynexcode ||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​||||​|| https://discord.gg/ScaZMG4g",
+                "kod_rank": "hazir",
+                "k_adi": "Wâsty ★",
+                "date": "3/13/2023"
+            },
+            "Botlist Altyapısı": {
+                "isim": "Botlist Altyapısı",
+                "id": "IOu08uTwKq",
+                "desc": ".",
+                "modules": [
+                    "."
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "https://glitch.com/edit/#!/wynexbtlstalty?path=events%2Fmessage.js%3A1%3A0",
+                "komutlar_code": "https://glitch.com/edit/#!/wynexbtlstalty?path=events%2Fmessage.js%3A1%3A0",
+                "kod_rank": "hazir",
+                "k_adi": "Wâsty ★",
+                "date": "4/11/2023"
+            }
+        },
+        "Wynex Code Logo Botu": {
+            "isim": "Wynex Code Logo Botu",
+            "id": "5HDI7sM0CY",
+            "desc": "Logo botu altyapısı",
+            "modules": [
+                "yok"
+            ],
+            "icon": "https://cdn.discordapp.com/avatars/890626326350946364/cb99d5385beab5a8ae107214ab55009f.png",
+            "main_code": "https://glitch.com/edit/#!/dsjsdjjsdajdsaads?path=.env%3A1%3A65",
+            "komutlar_code": "https://glitch.com/edit/#!/dsjsdjjsdajdsaads?path=.env%3A1%3A65",
+            "kod_rank": "hazir",
+            "k_adi": "Zuziâ RodzeN",
+            "date": "1/7/2023"
+        },
+        "Wynex Code URL Bug": {
+            "isim": "Wynex Code URL Bug",
+            "id": "ECeXrY8rhn",
+            "desc": "özel url almış gibi gösteren bug",
+            "modules": [
+                "yok"
+            ],
+            "icon": "https://cdn.discordapp.com/avatars/890626326350946364/cb99d5385beab5a8ae107214ab55009f.png",
+            "main_code": "https://l24.im/iKe",
+            "komutlar_code": ".",
+            "kod_rank": "hazir",
+            "k_adi": "Zuziâ RodzeN",
+            "date": "1/7/2023"
+        },
+        "Geliştirici Modu Nasıl Açılır? İd Nasıl Alınır?": {
+            "isim": "Geliştirici Modu Nasıl Açılır? İd Nasıl Alınır?",
+            "id": "huZzeSpMMI",
+            "desc": "Geliştirici Modunu Açma İd Alma",
+            "modules": [
+                "Yok Çünkü İd Alma"
+            ],
+            "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+            "main_code": "https://l24.im/Umv2j9  Ayarlara Girelim Başlangıç!\r\n\r\nhttps://l24.im/X7w2 Geliştirici Modunu Açmak İçin Buraya Girelim!\r\n\r\nhttps://l24.im/KsniZc Gelişmiş Yerinin SS'i (Geliştirici Modu Açılmadan)\r\n\r\nhttps://l24.im/UAdK5 Geliştirici Modunu Açalım Ve Artık İd Alabiliriz\r\n\r\n\r\n                                                                       **İd Nasıl Alırım?**\r\nhttps://l24.im/uUcbKJB Kendimize Veya Birine Sağ Tıklayalım!\r\n\r\nİd'yi Kopyalaya Basalım! Artık İd Elimizde CTRL+V Yaparak Görebilirsiniz.\r\n",
+            "komutlar_code": "https://l24.im/Umv2j9  Ayarlara Girelim Başlangıç!\r\n\r\nhttps://l24.im/X7w2 Geliştirici Modunu Açmak İçin Buraya Girelim!\r\n\r\nhttps://l24.im/KsniZc Gelişmiş Yerinin SS'i (Geliştirici Modu Açılmadan)\r\n\r\nhttps://l24.im/UAdK5 Geliştirici Modunu Açalım Ve Artık İd Alabiliriz\r\n\r\n\r\n                                                                       **İd Nasıl Alırım?**\r\nhttps://l24.im/uUcbKJB Kendimize Veya Birine Sağ Tıklayalım!\r\n\r\nİd'yi Kopyalaya Basalım! Artık İd Elimizde CTRL+V Yaparak Görebilirsiniz.\r\n",
+            "kod_rank": "hazir",
+            "k_adi": "Wâsty ★",
+            "date": "1/10/2023"
+        },
+        "60 Komutlu Bot Altyapısı ": {
+            "isim": "60 Komutlu Bot Altyapısı ",
+            "id": "NKH3IBcDHY",
+            "desc": "Altyapı",
+            "modules": [
+                "yok"
+            ],
+            "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+            "main_code": "https://glitch.com/edit/#!/wynexcode-60komutess?path=ayarlar.json%3A1%3A0",
+            "komutlar_code": "https://glitch.com/edit/#!/wynexcode-60komutess?path=ayarlar.json%3A1%3A0",
+            "kod_rank": "hazir",
+            "k_adi": "Wâsty ★",
+            "date": "1/21/2023"
+        }
+    }
+]

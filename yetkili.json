@@ -1,0 +1,52 @@
+{
+    "personel": [
+      {
+        "id": "1", 
+        "name": "Wâsty ★",
+        "image": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png?size=1024",
+        "banner": "https://media.discordapp.net/attachments/875309301542060102/1092027882341150790/4dd83f8850fedef141a136883a56a8bef7fe820a.png?width=675&height=462",
+        "contact": "852537099722948628",
+        "bio": "Wynex Code discord.gg/vdwBwbYZnQ ❤️ Wynex Code",
+        "iletisim": "ioguziletisim@gmail.com",
+        "yetki": "Kurucu"
+      },
+    
+      {
+        "id": "2", 
+        "name": "tunax",
+        "image": "https://images-ext-1.discordapp.net/external/nAlNKErXShs194hXoTClNMLtHJDnRatHxwTSJrrYLqw/%3Fsize%3D1024/https/cdn.discordapp.com/avatars/715576724674314360/7a944098db65dca083dff293bfdb66d6.png?width=625&height=625",
+        "banner": "https://media.discordapp.net/attachments/875309301542060102/1092027882341150790/4dd83f8850fedef141a136883a56a8bef7fe820a.png?width=675&height=462",
+        "contact": "tunax#9606",
+        "bio": "Fullstack development and trading ❤️ Wynex Code",
+        "yetki": "[🔱]  Moderatör"
+     },
+      {
+        "id": "3", 
+        "name": "! ZeunX",
+        "image": "https://cdn.discordapp.com/avatars/924254118686638081/4c38433650d4bedfbe3169733c51aa8a.png?size=1024",
+        "banner": "https://media.discordapp.net/attachments/875309301542060102/1092027882341150790/4dd83f8850fedef141a136883a56a8bef7fe820a.png?width=675&height=462",
+        "contact": "! ZeunX#5950",
+        "bio": "Discord Bot Developer. ❤️ Wynex Code",
+        "yetki": "[🔱]  Moderatör"
+      },
+    {
+        "id": "4", 
+        "name": "᲼᲼᲼᲼᲼᲼᲼᲼᲼᲼᲼᲼#1753",
+        "image": "https://images-ext-2.discordapp.net/external/EjTajZQCg6YFB9NaaAclLcbwXwkOgRi6WTNTj1Yo3ss/%3Fsize%3D1024/https/cdn.discordapp.com/avatars/633767321143345182/113ef8c9fcb4d06a0ccc1d82cc19f9ad.png?width=100&height=100",
+        "banner": "https://media.discordapp.net/attachments/875309301542060102/1092027882341150790/4dd83f8850fedef141a136883a56a8bef7fe820a.png?width=675&height=462",
+        "contact": "᲼᲼᲼᲼᲼᲼᲼᲼᲼᲼᲼᲼✰#1753",
+        "bio": "❤️ Wynex Code.",
+      "yetki": "[❤️] Arkadaş"
+},
+      {
+        "id": "5", 
+        "name": "😺ՆنމɛגƆくѓთ (*/ω＼*)կɛ-~よ🐱",
+        "image": "https://images-ext-2.discordapp.net/external/8Oeko5AIWyrL4UyM6xdhAGC3AAQuuvX3CVTjyJxWb5k/%3Fsize%3D1024/https/cdn.discordapp.com/avatars/987009899177324594/4feaf9b21cf43a132558cd36e3be161a.png?width=670&height=670",
+        "banner": "https://media.discordapp.net/attachments/875309301542060102/1092027882341150790/4dd83f8850fedef141a136883a56a8bef7fe820a.png?width=675&height=462",
+        "contact": "😺ՆنމɛגƆくѓთ (*/ω＼*)կɛ-~よ🐱#4636",
+        "bio": "İsmimi anlayamassınız. ❤️ Wynex Code",
+        "yetki": "[❤️] Arkadaş"
+      }
+    ]
+}
+  

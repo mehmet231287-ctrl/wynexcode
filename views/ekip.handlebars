@@ -1,0 +1,28 @@
+<main class="text-light">
+    
+<title>Wynex Code | Ekip</title>
+    <br>
+    <div class="container">
+        <h1 style="margin-right: 30px;text-align:center;font-size: 2.2em;text-decoration: none; font-weight: bold; color: white;">
+            Yetkililer</h1>
+        <hr style="background-color: white;height: 2px; ">
+        <div class="row" style="margin-left: 20px;">
+            <div class="col">
+   {{#each personel}}
+
+            <div class="profile" style="background: linear-gradient(to right, #160f0f, #ff0000); box-shadow: transparent 0px 2px 52px 0px;">
+                    <div class="profile-details">
+                        <h1 title="Wâsty ★#6051">{{name}}</h1>
+                        <h2>{{yetki}}</h2>
+                    </div>
+                    <div class="profile-avatar"><img src="{{image}}">
+                    </div>
+                </div>
+             
+                 {{/each}}
+
+               
+            </div>
+        </div>
+    </div>
+  </main>

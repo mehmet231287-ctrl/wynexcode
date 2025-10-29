@@ -1,0 +1,315 @@
+[
+    {
+        "kodlar": {
+            "Yasaklı Tag": {
+                "isim": "Yasaklı Tag",
+                "id": "zDrOfXWX25",
+                "desc": "Ayarlamasız Yasaklı Tag",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "client.on(\"guildMemberAdd\", member => {\r\n\r\nif(member.user.username.includes(\"YASAKLI OLANCAK TAG\")){\r\nmember.roles.add(\"GELEN YASAKLI TAGLARA VERİLİCEK ROL\")\r\nmember.roles.remove(\"KAYITSIZ ROL ID\")\r\nmember.send(\"Merhaba Efendim Sunucumuzda Yasaklı tagda Bulundunuzdan Dolayı Kayıtsız Rolünü Alarak <@&Yasaklıtagrolıd> Rolünü Verdim\")\r\n}\r\n})",
+                "komutlar_code": "yok",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Abone Rol": {
+                "isim": "Abone Rol",
+                "id": "R1RRuWArmT",
+                "desc": "komut ile abone rol verdir",
+                "modules": [
+                    "discord.js"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/890626326350946364/cb99d5385beab5a8ae107214ab55009f.png",
+                "main_code": "komutlar/abone-rol.js",
+                "komutlar_code": "const Discord = require('discord.js');\r\n\r\n\r\nexports.run = async (client, message, args) => {\r\n\r\n  if(!message.member.roles.cache.has(\"Yetkili Id\")) return message.channel.send(`Bu komutu kullanabilmek için yeterli yetkiye sahip olmasınız.`);\r\n    let kullanıcı = message.mentions.users.first()\r\n    if (!kullanıcı) return message.channel.send('Kullanıcıyı etiketlemeyi unuttun kanka.')\r\n    let rol = message.mentions.roles.first()\r\n    let member = message.guild.member(kullanıcı)\r\n        if(!member) return message.channel.send(`Bir üye etiketle`)\r\nmember.roles.add(\"Abone Rol ID\")\r\nreturn message.channel.send(new Discord.MessageEmbed()\r\n.setColor('BLACK')\r\n  .setDescription(`${member} Adlı üyeye \"Abone\" Rol verildi!`)\r\n  .setFooter(`Komutu kullanan yetkili : ${message.author.username}`))\r\n\r\n\r\n\r\n};\r\nexports.conf = {\r\n    enabled: true,     //ayarlamasız abone rol //wynex\r\n    guildOnly: true,\r\n    aliases: []\r\n  };\r\n  \r\n  exports.help = {\r\n    name: 'abone',\r\n    description: '',\r\n    usage: ''\r\n  };",
+                "kod_rank": "normal",
+                "k_adi": "Zuziâ RodzeN",
+                "date": "1/7/2023"
+            },
+            "Espri": {
+                "isim": "Espri",
+                "id": "bcZbJWrvdb",
+                "desc": "Bot Sizin İçin Espri Yapar",
+                "modules": [
+                    "Yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "yok",
+                "komutlar_code": "const Discord = require('discord.js');\r\n \r\nexports.run = async(client, message, args) => {\r\n    var saane = [\"Bacaktaki 10' a ne denir? \\n Pantolon\", \"Yıkanan ton balığına ne denir? \\n Washington\",\"Gülen ördeğe ne denir? \\n Kıkır-duck\",\"Örümcek adam ağ atamıyormuş neden? \\n ÇÜNKÜ AĞ BAĞLANTISI KOPMUŞ.\",\"En çok eşek yavrusu nerde bulunur? \\n SPA MERKEZİNDE\",\"Kırmızı giyen erkeğe ne denir? \\n ALBAY\",\"İneklerin sevmediği element? \\n AZ-OT\",\"Dört tarafı suyla çevrili çaya ne denir? \\n ADAÇAYI\", \"Pişmemiş burgere ne denir?\",\"HAMBURGER\"]\r\n    var ghost = saane[Math.floor(Math.random() * saane.length)];\r\n      message.channel.send(`${ghost}`);\r\n};\r\nexports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: [],\r\n  permLevel: 0,\r\n};\r\n \r\nexports.help = {\r\n  name: 'espri'\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Prefix-Ayarla": {
+                "isim": "Prefix-Ayarla",
+                "id": "eR91Na8zgP",
+                "desc": "Prefixi Değiştirir",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "yok",
+                "komutlar_code": "const Discord = require(\"discord.js\");\r\nconst fs = require(\"fs\");\r\n\r\nexports.run = async (client, message, args) => {\r\n\r\n  if (!message.member.hasPermission(\"ADMINISTRATOR\")) return message.channel.send(\"Gerekli yetkiye sahip değilsin. \");\r\n  if(!args[0] || args[0 == \"yardım\"]) return message.reply(\"Kullanımı: `prefix Yeni prefix`\");\r\n\r\n  let prefixes = JSON.parse(fs.readFileSync(\"./ayarlar/prefix.json\", \"utf8\"));\r\n\r\n  prefixes[message.guild.id] = {\r\n    prefixes: args[0]\r\n  };\r\n\r\n  fs.writeFile(\"./ayarlar/prefix.json\", JSON.stringify(prefixes), (err) => {\r\n    if (err) console.log(err)\r\n  });\r\n\r\n  \r\n  message.channel.send(`Prefix \\`${args[0]}\\` olarak ayarlandı!`)\r\n\r\n}\r\n\r\nexports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: ['prefix','prefixayarla','prefix-değiştir','prefixdeğiştir'],\r\n  permLevel: 3\r\n};\r\n\r\nexports.help = {\r\n  name: 'prefix-ayarla',\r\n  description: 'prefix-ayarla',\r\n  usage: 'prefix-ayarla'\r\n}; ",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Ayarlamalı SA-AS": {
+                "isim": "Ayarlamalı SA-AS",
+                "id": "qjhQlFrbT2",
+                "desc": "Ayarlamalı sa as",
+                "modules": [
+                    "discord.js"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/890626326350946364/cb99d5385beab5a8ae107214ab55009f.png",
+                "main_code": "client.on(\"message\", async msg => {\r\nconst db = require(\"quick.db\");\r\n\r\n  const gereksiz = await db.fetch(`saas_${msg.guild.id}`);\r\n  if (gereksiz === \"aktif\") {\r\n    if (\r\n      msg.content.toLowerCase() == \"selam\" ||\r\n      msg.content.toLowerCase() == \"selamun aleyküm\" ||\r\n      msg.content.toLowerCase() == \"s.a\" ||\r\n      msg.content.toLowerCase() == \"sea\" ||\r\n      msg.content.toLowerCase() == \"sa\" ||\r\n      msg.content.toLowerCase() == \"selamm\" ||\r\n      msg.content.toLowerCase() == \"saa\" ||\r\n      msg.content.toLowerCase() == \"saaa\"\r\n    )\r\n        return msg.reply(\"Aleyküm selam hoşgeldin\");\r\n    } else if (gereksiz === \"deaktif\") {\r\n  }\r\n  if (!gereksiz) return;\r\n});",
+                "komutlar_code": "const Discord = require('discord.js');\r\nconst db = require(\"quick.db\");\r\nexports.run = async(client, message, args) => {\r\n\r\n  if (args[0] === 'aç') {\r\n    \r\n    db.set(`saas_${message.guild.id}`, 'aktif')\r\n    message.channel.send(`sa-as sistemi başarı ile açıldı bundan sonra biri sa diyince as şeklinde cevap vereceğim kapatmak istersen m.sa-as kapat`)\r\n \r\n  }\r\n  \r\n  if (args[0] === 'kapat') {\r\n    \r\n    db.set(`saas_${message.guild.id}`, 'deaktif')\r\n    message.channel.send(`sa-as sistemi başarı ile kapatıldı artık biri sa diyince as şeklinde cevap vermeyeceğim geri açmak istersen m.sa-as aç.`)\r\n\r\n  }\r\n \r\n}\r\n\r\nexports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: [],\r\n  permLevel: 2\r\n};\r\n \r\nexports.help = {\r\n  name: 'sa-as'\r\n};, \r\n\r\n//komutlar/saas.js",
+                "kod_rank": "normal",
+                "k_adi": "Zuziâ RodzeN",
+                "date": "1/7/2023"
+            },
+            "Rol Bilgi": {
+                "isim": "Rol Bilgi",
+                "id": "hd5UL8kwz5",
+                "desc": "Roller İle Bilgi Gösterir",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "Main Dosyası Bulunmamakta",
+                "komutlar_code": "const { MessageEmbed } = require(\"discord.js\");\r\n\r\nmodule.exports.run = async (bot, message, args) => {\r\n        if (!args[0]) return message.channel.send(\"**Lütfen Bir Rol Girin!**\")\r\n        let rol = message.mentions.roles.first() || message.guild.roles.cache.get(args[0]) || message.guild.roles.cache.find(r => r.name.toLowerCase() === args.join(' ').toLocaleLowerCase());\r\n        if (!rol) return message.channel.send(\"**Lütfen Geçerli Bir Rol Girin!**\");\r\n\r\n        const bahset = {\r\n            false: \"Hayır\",\r\n            true: \"Evet\"\r\n        }\r\n\r\n        let enes = new MessageEmbed()\r\n            .setColor(\"#00ff00\")\r\n            .setAuthor(\"Rol Bilgi\")\r\n            .setThumbnail(message.guild.iconURL())\r\n            .addField(\"**Rol ID**\", `\\`${rol.id}\\``, true)\r\n            .addField(\"**Rol İsmi**\", rol.name, true)\r\n            .addField(\"**Renk Kodu**\", rol.hexColor)\r\n            .addField(\"**Sahip Üyeler**\", rol.members.size)\r\n            .addField(\"**Poziyon**\", rol.position)\r\n            .addField(\"**Bahsedilebilir**\", bahset[rol.mentionable])\r\n            .setFooter(message.member.displayName, message.author.displayAvatarURL())\r\n            .setTimestamp()\r\n\r\n        message.channel.send(enes);\r\n    }\r\n  exports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: ['rolbilgi'],\r\n  permLevel: 0\r\n};\r\n\r\nexports.help = {\r\n  name: 'Rolbilgi',\r\n  description: 'Rol Hakkında Bilgi Verir.',\r\n  usage: 'rolbilgi'\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Oylama": {
+                "isim": "Oylama",
+                "id": "UoT1skH1Oa",
+                "desc": "Oylama Sunabilirsiniz!",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "Bir Main Dosyası Yok",
+                "komutlar_code": "const Discord = require('discord.js');\r\nconst db = require('quick.db')\r\nconst ms = require('ms')\r\n exports.run = (client, message, args) => {\r\n   let oylama =  args.join(' ');\r\n  if (!oylama) return message.reply('Oylama sorusunu belirtiniz')\r\n   \r\n   \r\n \r\n  const Wynex = new Discord.MessageEmbed()\r\n  .setDescription(`${oylama}`)\r\n  .setFooter(`${message.author.tag} Tarafından`)\r\n  return message.channel.send(Wynex).then(function(message) {\r\n\r\n         message.react(':white_check_mark:');\r\n\r\n         message.react(':x:');\r\n\r\n  });\r\n\r\n };\r\n\r\n     exports.conf = {\r\n       enabled: true,\r\n       guildOnly: false,\r\n      aliases: ['oylama'],\r\n  permLevel: 2\r\n};\r\n\r\nexports.help = {\r\n  name: 'oylama'\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Yardım Menüsü": {
+                "isim": "Yardım Menüsü",
+                "id": "GOd2F78JWr",
+                "desc": "Yardım menüsünü gösterir",
+                "modules": [
+                    "discord.js",
+                    " quick.db"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/890626326350946364/cb99d5385beab5a8ae107214ab55009f.png",
+                "main_code": "komutlar/yardım.js",
+                "komutlar_code": "const Discord = require('discord.js');\r\nconst db = require('quick.db');\r\nconst ayarlar = require('../ayarlar.json');\r\nconst talkedRecently = new Set();\r\nlet botid = ('709489466913325168') \r\n \r\nexports.run = async(client, message, args) => { \r\n  let prefix = (await db.fetch(`prefix_${message.guild.id}`)) || \"+\";\r\n\r\n    const embed = new Discord.MessageEmbed()\r\n        \r\n        .setColor('#8d00ff')\r\n        .setTitle(`LeLySs - Youtube Yardım Menüsü`)\r\n        .setDescription(`\r\n:moderasyone: [**${prefix}moderasyon**](https://discord.gg/RHzzQyGJ3U)  : Moderasyon menüsünü açar.\r\n:youtube~1: [**${prefix}abone**](https://discord.gg/RHzzQyGJ3U)  : Abone menüsünü açar.\r\n:elmas2: [**${prefix}kayıt**](https://discord.gg/RHzzQyGJ3U) : Kayıt menüsünü açar.\r\n:hype: [**${prefix}prefix**](https://discord.gg/RHzzQyGJ3U) : Prefix menüsünü açar.\r\n:parti~1: [**${prefix}eğlence**](https://discord.gg/RHzzQyGJ3U) : Eğlence menüsünü açar.\r\n\r\n:kalprainbow: **Kanala Gitmek İçin** : [**Tıkla!**](https://www.youtube.com/channel/UCrcEiDjjFJxAHANZozqYvCQ)\r\n\r\n`)\r\n    \r\n        .setFooter(`${message.author.username} Tarafından İstendi.`, message.author.displayAvatarURL({dynamic: true}))\r\n        message.react(':kalprainbow2:');\r\n    return  message.channel.send(embed);\r\n  \r\n  \r\n};\r\n\r\nexports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: ['yardım'],\r\n  permLevel: 0,\r\n};\r\n\r\nexports.help = {\r\n  name: 'yardım',\r\n  description: 'Yardım Menüsü',\r\n  usage: 'yardım'\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Zuziâ RodzeN",
+                "date": "1/7/2023"
+            },
+            "İsim Değiştir": {
+                "isim": "İsim Değiştir",
+                "id": "tIkZuuZ7OV",
+                "desc": "Etiketlediğiniz Kişinin İsmi D",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "yok",
+                "komutlar_code": "const discord = require('discord.js')\r\nexports.run = async(client, message, args) => {\r\n//WYNEX CODE\r\nif (!message.member.hasPermission('MANAGE_NICKNAMES')) return message.channel.send(`Bu komutu kullanabilmek için yeterli iznin yok.`);\r\nlet WYNEX = message.mentions.members.first()\r\nif (!WYNEX) return message.channel.send(`Kullanıcı etiketle.`)\r\nlet CODE = args.slice(1).join(' ')\r\nif (!CODE) return message.channel.send(`İsmi gir.`)\r\n//WYNEX CODE\r\nWXYNEX.setNickname(CODE)\r\nmessage.channel.send(`${WYNEX} isimli kullanıcının adı \\**${CODE}\\** olarak değiştirildi.`)\r\n}\r\nexports.conf = {\r\n  name: true,\r\n  guildonly: false,\r\n  aliases: [],\r\n  permlevel: 0\r\n}\r\n//WYNEX CODE\r\nexports.help = {\r\n  name: 'isim-değiştir',\r\n  usage: 'isim-değiştir',\r\n  description: 'isim-değiştir'\r\n}",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Bot Dm Görme": {
+                "isim": "Bot Dm Görme",
+                "id": "d7WmeUFoaz",
+                "desc": "Bota Dm'den Yazılanları Görebilirsiniz",
+                "modules": [
+                    "discord.js"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/890626326350946364/cb99d5385beab5a8ae107214ab55009f.png",
+                "main_code": "client.on(\"message\", msg => {\r\n  var dm = client.channels.cache.get(\"KANAL İD\");\r\n  if (msg.channel.type === \"dm\") {\r\n    if (msg.author.id === client.user.id) return;\r\n    const botdm = new Discord.MessageEmbed()\r\n      .setTitle(`${client.user.username} Dm`)\r\n      .setTimestamp()\r\n      .setColor(\"RANDOM\")\r\n      .setThumbnail(`${msg.author.avatarURL()}`)\r\n      .addField(\"Gönderen\", msg.author.tag)\r\n      .addField(\"Gönderen ID\", msg.author.id)\r\n      .addField(\"Gönderilen Mesaj\", msg.content);\r\n\r\n    dm.send(botdm);\r\n  }\r\n  if (msg.channel.bot) return;\r\n});",
+                "komutlar_code": "yok",
+                "kod_rank": "normal",
+                "k_adi": "Zuziâ RodzeN",
+                "date": "1/7/2023"
+            },
+            "AFK": {
+                "isim": "AFK",
+                "id": "uxqeMr9YeU",
+                "desc": "AFK olursunuz",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "lient.on(\"message\" , async msg => {\r\n  \r\n  if(!msg.guild) return;\r\n  if(msg.content.startsWith(ayarlar.prefix+\"afk\")) return; \r\n  \r\n  let afk = msg.mentions.users.first()\r\n      //wynexcode\r\n  const kisi = db.fetch(`afkid_${msg.author.id}_${msg.guild.id}`)     //wynexcode\r\n  \r\n  const isim = db.fetch(`afkAd_${msg.author.id}_${msg.guild.id}`)\r\n if(afk){\r\n   const sebep = db.fetch(`afkSebep_${afk.id}_${msg.guild.id}`)\r\n   const kisi3 = db.fetch(`afkid_${afk.id}_${msg.guild.id}`)\r\n   if(msg.content.includes(kisi3)){\r\n\r\n       msg.channel.send(new Discord.MessageEmbed().setColor('BLACK').setDescription(`<@` + msg.author.id + `> Etiketlediğiniz Kişi Afk \\nSebep : ${sebep}`))\r\n   }\r\n }\r\n  if(msg.author.id === kisi){\r\n//wynexcode\r\n       msg.channel.send(new Discord.MessageEmbed().setColor('BLACK').setDescription(`<@${kisi}> Başarıyla Afk Modundan Çıktınız`))\r\n   db.delete(`afkSebep_${msg.author.id}_${msg.guild.id}`)\r\n   db.delete(`afkid_${msg.author.id}_${msg.guild.id}`)\r\n   db.delete(`afkAd_${msg.author.id}_${msg.guild.id}`)\r\n    msg.member.setNickname(isim)\r\n    //wynexcode\r\n  }\r\n  \r\n});",
+                "komutlar_code": "const { MessageEmbed } = require(\"discord.js\");\r\nconst db = require(\"quick.db\");\r\nexports.run = async (client, message, args) => {\r\n  const kisi = db.fetch(`afkid_${message.author.id}_${message.guild.id}`);\r\n  if (kisi) return;\r\n  const sebep = args[0];\r\n  if (!args[0]) {\r\n    let kullanıcı = message.guild.members.cache.get(message.author.id);\r\n    const b = kullanıcı.displayName;\r\n//xynexcode\r\n    await db.set(\r\n      `afkSebep_${message.author.id}_${message.guild.id}`,\r\n      \"Sebep Girilmemiş\"\r\n    ); //wynexcode\r\n\r\n    await db.set(\r\n      `afkid_${message.author.id}_${message.guild.id}`,\r\n      message.author.id\r\n    );\r\n    await db.set(`afkAd_${message.author.id}_${message.guild.id}`, b);\r\n\r\n    const lates = await db.fetch(\r\n      `afkSebep_${message.author.id}_${message.guild.id}`\r\n    );\r\n//wynexcode\r\n\r\n   message.channel.send(new MessageEmbed().setColor('BLACK').setDescription(`${kullanıcı} Başarıyla Afk Oldunuz Afk Olmanızın Sebebi: **${lates}**`));\r\n//xynexcode\r\n    message.member.setNickname(`[AFK] ` + b);\r\n  }\r\n  if (args[0]) {\r\n    let sebep = args.join(\" \");\r\n    let kullanıcı = message.guild.members.cache.get(message.author.id);\r\n    const b = kullanıcı.displayName;\r\n    await db.set(`afkSebep_${message.author.id}_${message.guild.id}`, sebep);\r\n    await db.set(\r\n      `afkid_${message.author.id}_${message.guild.id}`,\r\n      message.author.id\r\n    );\r\n    await db.set(`afkAd_${message.author.id}_${message.guild.id}`, b);\r\n    const lates = await db.fetch(\r\n      `afkSebep_${message.author.id}_${message.guild.id}`\r\n    );\r\n//xynexcode\r\n   message.channel.send(new MessageEmbed().setColor('BLACK').setDescription(`${kullanıcı} Başarıyla Afk Oldunuz Afk Olmanızın Sebebi: **${lates}**`));\r\n\r\n    message.member.setNickname(`[AFK] ` + b);\r\n  }\r\n};\r\n\r\nexports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: [],\r\n  permLevel: 0\r\n};\r\n\r\nexports.help = {\r\n  name: \"afk\",\r\n  description: \"Afk Olmanızı Sağlar.\",\r\n  usage: \"afk / afk <sebep>\"\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Ping": {
+                "isim": "Ping",
+                "id": "ZTOjiTp9ud",
+                "desc": "Botun Pingini Gösterir",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "Main Dosyayı yok",
+                "komutlar_code": "const Discord = require('discord.js')\r\n \r\nexports.run = async (client ,message, args) =>{\r\n\r\n  \r\n  const embed = new Discord.MessageEmbed()\r\n  .setTitle(\"BOT AD | Ping\")\r\n  .setColor(\"RANDOM\")\r\n  .setDescription(`${client.ws.ping} ms`)\r\n  message.channel.send(embed)\r\n};\r\nexports.conf = {\r\n enabled: true,\r\n guildOnly: false,\r\n aliases: ['ping'],\r\n permLevel: 0\r\n};\r\n \r\nexports.help = {\r\n name: 'pingpong',\r\n description: 'Botun Pingi',\r\n usage: 'ping'\r\n}; //wynex code ",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/7/2023"
+            },
+            "Avatar": {
+                "isim": "Avatar",
+                "id": "FJeFdMeaUI",
+                "desc": "Kullanıcı avatarını atar.",
+                "modules": [
+                    "discord.js"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/890626326350946364/cb99d5385beab5a8ae107214ab55009f.png",
+                "main_code": "komutlar/avatar.js",
+                "komutlar_code": "const Discord = require('discord.js');\r\n\r\nexports.run = async (client, message, args)=> {\r\nlet muser = message.mentions.users.first();\r\nlet userid;\r\nif(isNaN(args[0])){\r\n  if(!muser){\r\n    userid = message.author.id;\r\n  }else{\r\n    userid = muser.id;\r\n  }\r\n}else{\r\n  userid = args[0];\r\n}\r\ntry{\r\nlet user = await client.users.fetch(userid);\r\nlet avatar = user.displayAvatarURL({dynamic: true, size: 1024})\r\nif(avatar.endsWith(\".gif?size=1024\")) {\r\n\r\nlet embed = new Discord.MessageEmbed()\r\n.setAuthor(user.tag + '', user.displayAvatarURL())\r\n.setDescription(`**[[PNG]](${user.displayAvatarURL({ format: 'png', size: 1024 })})** | **[[JPEG]](${user.displayAvatarURL({ format: 'jpeg', size: 1024 })})** | **[[GIF]](${user.displayAvatarURL({ format: 'gif', size: 1024 })})** | **[[WEBP]](${user.displayAvatarURL({ format: 'webp', size: 1024 })})**`)\r\n.setImage(user.displayAvatarURL({dynamic: true, size: 1024}))\r\n.setColor(\"RANDOM\")\r\nmessage.channel.send(embed)\r\n\r\n} else {\r\n\r\n  let embed = new Discord.MessageEmbed()\r\n.setAuthor(user.tag + '', user.displayAvatarURL())\r\n.setDescription(`**[[PNG]](${user.displayAvatarURL({ format: 'png',  size: 1024 })})** | **[[JPEG]](${user.displayAvatarURL({ format: 'jpeg',  size: 1024 })})** | **~~[GIF]~~** | **[[WEBP]](${user.displayAvatarURL({ format: 'webp',  size: 1024 })})**`)\r\n.setImage(user.displayAvatarURL({dynamic: true, size: 1024}))\r\n.setColor(\"RANDOM\")\r\nmessage.channel.send(embed)\r\n\r\n}\r\n}catch{\r\n  message.channel.send(new Discord.MessageEmbed().setColor(\"RANDOM\").setDescription(\"Kullanıcıyı Bulamadım!\"));\r\n  return;\r\n}\r\n\r\n}\r\n\r\n exports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: ['avatarım'],\r\n  permLevel: 0\r\n};\r\n\r\nexports.help = {\r\n  name: 'avatar',\r\n  description: '',\r\n  usage: 'avatar [@kullanıcı]'\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Zuziâ RodzeN",
+                "date": "1/7/2023"
+            },
+            "Ready": {
+                "isim": "Ready.js",
+                "id": "OQmyKjAn6q",
+                "desc": "BOT İÇİN GEREKLİ DOSYALAR",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "Yok \r\n\r\nNOT: events/ready.js tamamen silip oraya atınız!",
+                "komutlar_code": "module.exports = (client) => {\r\n\r\nvar oynuyorkısımları = [\r\n\"Wynex Code #2023 \",\r\n\" Dc: discord.gg/3V5K3u6K\",\r\n\r\n]\r\n\r\n\r\nsetInterval(function() {\r\n\r\nvar random = Math.floor(Math.random()*(oynuyorkısımları.length-0+1)+0);\r\nclient.user.setActivity(oynuyorkısımları[random], { type: 'LISTENING' });  \r\n}, 2 * 3000);\r\n\r\nconsole.log(\"WYNEX CODE BAŞARIYLA GİRİŞ YAPTI.\")\r\n}",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/8/2023"
+            },
+            "message": {
+                "isim": "message.js",
+                "id": "wZR2Yo06kd",
+                "desc": "BOT İÇİN GEREKLİ DOSYALAR",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "Yok\r\n\r\nNOT: events/message.js full silip bunu atın",
+                "komutlar_code": "const Discord = require(\"discord.js\");\r\nconst ayarlar = require('../ayarlar.json');\r\nlet talkedRecently = new Set();\r\n\r\nmodule.exports = message => {\r\n  if (talkedRecently.has(message.author.id)) {\r\n    return;\r\n  }\r\n  talkedRecently.add(message.author.id);\r\n    setTimeout(() => {\r\n    talkedRecently.delete(message.author.id);\r\n  }, 0);\r\n  let client = message.client;\r\n  if (message.author.bot) return;\r\n  if (!message.content.startsWith(ayarlar.prefix)) return;\r\n  let command = message.content.split(' ')[0].slice(ayarlar.prefix.length);\r\n  let params = message.content.split(' ').slice(1);\r\n  let perms = client.elevation(message);\r\n  let cmd;\r\n  if (client.commands.has(command)) {\r\n    cmd = client.commands.get(command);\r\n  } else if (client.aliases.has(command)) {\r\n    cmd = client.commands.get(client.aliases.get(command));\r\n  }\r\n  if (cmd) {\r\n    if (perms < cmd.conf.permLevel) return;\r\n    cmd.run(client, message, params, perms);\r\n  }\r\n\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/8/2023"
+            },
+            "Balık-Tut": {
+                "isim": "Balık-Tut",
+                "id": "UDjnnCMo3C",
+                "desc": "Balık Tutmanızı Sağlar",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "Yok.\r\n\r\nkomutlar/balıktut.js atılcak",
+                "komutlar_code": "const Discord = require(\"discord.js\");\r\nconst client = new Discord.Client();\r\n//Wynex Code\r\nexports.run = (client, message) => {\r\n  message.channel.send(\"Balık Tuttun Balığı Çekiyorsun..\").then(message => {\r\n    var espriler = [\r\n      \"Sazan Tuttun! :fish:\",\r\n      \"Köpek Balığı Tuttun İyi Para Eder Sat Sat :D\",\r\n      \"Uskumru Tuttun! :fish:\",\r\n      \"Mezgit Tuttun! Havyarıda Var hee ;) :fish:\",\r\n      \"Japon Balığı Tuttun Yemeyi Düşünmüyorsun Herhalde?\",\r\n      \"Hamsi Tuttun! :fish:\",\r\n      \"Levrek Tuttun! :fish:\",\r\n      \"Hiçbirşey Tutamadın Maalesef! :wastebasket:\",\r\n      \"Alabalık Tuttun! :fish:\",\r\n      \"Maalesef Balık Oltadan Kaçtı! :wastebasket:\",\r\n      \"İstavrit Tuttun! :fish:\",\r\n      \"Gümüş Balığı Tuttun! :wastebasket:\",\r\n      \"Çukra Tuttun!:fish:\",\r\n      \"Balon Balığı Tuttun, İğneye Dikkat!\",\r\n      \"Yılan Balığı Tuttun, Allah Çarpıldık!\"\r\n    ];\r\n    var espri = espriler[Math.floor(Math.random() * espriler.length)];\r\n    message.edit(`${espri}`);\r\n  });\r\n};\r\n//Wynex Code\r\nexports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: [\"balık-yakala\", \"balıkyakala\", \"tut-balık\", \"balık-tut\"],\r\n  permLevel: 0\r\n};\r\n\r\nexports.help = {\r\n  name: \"balıktut\",\r\n  description: \"Balık Tutarsın.\",\r\n  usage: \"balıktut\"\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/8/2023"
+            },
+            "Tag Alana Rol (Ayarlamasız)": {
+                "isim": "Tag Alana Rol (Ayarlamasız)",
+                "id": "lRps4seI0i",
+                "desc": "Tag Alan Kişilere Rol Verir",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "client.on(\"userUpdate\", async (oldUser, newUser) => {\r\n  if (oldUser.username !== newUser.username) {\r\n    let tag = \"Tag\"; //Tagınızı Giriniz\r\n    let sunucu = \"Sunucu İD\"; //Sunucunuzun İD'sini Giriniz\r\n    let kanal = \"Tag-Log-Kanal\" //Tag Log Mesajlarının Atılacağı Kanalın İD'sini Giriniz\r\n    let rol = \"Verilecek-Rol\"; //Tagı Alınca Verilecek Rolün İD'sini Giriniz\r\n    if (newUser.username.includes(tag) && !client.guilds.cache.get(sunucu).members.cache.get(newUser.id).roles.cache.has(rol)) {\r\n      client.channels.cache.get(kanal).send(${newUser} **\\${tag}` tagını aldığı için <@&${rol}> rolünü kazandı!)\r\n      client.guilds.cache.get(sunucu).members.cache.get(newUser.id).roles.add(rol)\r\n    } if (!newUser.username.includes(tag) && client.guilds.cache.get(sunucu).members.cache.get(newUser.id).roles.cache.has(rol)) {\r\n      client.guilds.cache.get(sunucu).members.cache.get(newUser.id).roles.remove(rol)\r\n      client.channels.cache.get(kanal).send(${newUser} `${tag}`** tagını çıkardığı için <@&${rol}> rolünü kaybetti!`)\r\n    }\r\n\r\n  }\r\n})",
+                "komutlar_code": "Yok\r\n\r\nİDLERİ GİRMEYİ UNUTMA!",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/8/2023"
+            },
+            "Tag Yazınca Söyleme": {
+                "isim": "Tag Yazınca Söyleme",
+                "id": "2jTYHfmR97",
+                "desc": "Tag Yazınca Tagınızı Atar",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "client.on(\"message\", async msg => {\r\nif(\r\n  msg.content.toLowerCase() == \"tag\"  )\r\nreturn msg.channel.send(\"İşte O Harika Tagımız: **TAGINIZ**\")\r\n  \r\n});",
+                "komutlar_code": "Yok",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/8/2023"
+            },
+            "Geliştirici Modu Nasıl Açılır? İd Nasıl Alınır?": {
+                "isim": "Geliştirici Modu Nasıl Açılır? İd Nasıl Alınır?",
+                "id": "rN6AxLzady",
+                "desc": "Geliştirici Modunu Açma İd Alma",
+                "modules": [
+                    "Yok Çünkü İd Alma"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "https://l24.im/Umv2j9  Ayarlara Girelim Başlangıç!\r\n\r\nhttps://l24.im/X7w2 Geliştirici Modunu Açmak İçin Buraya Girelim!\r\n\r\nhttps://l24.im/KsniZc Gelişmiş Yerinin SS'i (Geliştirici Modu Açılmadan)\r\n\r\nhttps://l24.im/UAdK5 Geliştirici Modunu Açalım Ve Artık İd Alabiliriz\r\n\r\n\r\n                                                                       **İd Nasıl Alırım?**\r\nhttps://l24.im/uUcbKJB Kendimize Veya Birine Sağ Tıklayalım!\r\n\r\nİd'yi Kopyalaya Basalım! Artık İd Elimizde CTRL+V Yaparak Görebilirsiniz.\r\n",
+                "komutlar_code": "https://l24.im/Umv2j9  Ayarlara Girelim Başlangıç!\r\n\r\nhttps://l24.im/X7w2 Geliştirici Modunu Açmak İçin Buraya Girelim!\r\n\r\nhttps://l24.im/KsniZc Gelişmiş Yerinin SS'i (Geliştirici Modu Açılmadan)\r\n\r\nhttps://l24.im/UAdK5 Geliştirici Modunu Açalım Ve Artık İd Alabiliriz\r\n\r\n\r\n                                                                       **İd Nasıl Alırım?**\r\nhttps://l24.im/uUcbKJB Kendimize Veya Birine Sağ Tıklayalım!\r\n\r\nİd'yi Kopyalaya Basalım! Artık İd Elimizde CTRL+V Yaparak Görebilirsiniz.\r\n",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/10/2023"
+            },
+            "Gold Sistemi": {
+                "isim": "Gold Sistemi",
+                "id": "ZXLpvNt0lO",
+                "desc": "Bir Üyeye Gold Vs Verebilirsiniz",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "client.on(\"message\", async message => {\r\n\r\nif( message.content === \"sa\" || message.content === \"Sa\" || message.content === \"Selamın Aleyküm\" || message.content === \"selamın aleyküm\" || message.content === \"sea\" || message.content === \"Sea\") {\r\n\r\nlet gold = require(\"quick.db\").fetch(`prexgold${message.author.id}`)\r\nif (gold === \"gold\") {\r\n\r\n  const embed = new Discord.MessageEmbed()\r\n  .setColor(\"GOLD\")\r\n  .setDescription(\" Hizaya Geçin Bu Bir **Gold** Üye ! \")\r\n  message.channel.send(embed)\r\n\r\n  } else {\r\n\r\nreturn;\r\n\r\n  }\r\n}\r\n})",
+                "komutlar_code": "const db = require('quick.db')\r\nconst Discord = require('discord.js')\r\nconst client = new Discord.Client();\r\nexports.run = async (bot, message, args) => {\r\n\r\n  if (message.author.id !== 'SAHIP ID') return;\r\n  let prex = args[0]\r\n  if (!prex) return message.channel.send('Bir kullanıcının IDsini girmelisin?')\r\n  \r\n  db.delete(`prexgold${prex}`, 'gold')\r\n  \r\n  message.channel.send(`**${prex}** Adlı Kullanıcı Gold Üye Değil`)\r\n}\r\nexports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: [],\r\n  permLevel: 0\r\n};\r\nexports.help = {\r\n  name: 'gold-al',\r\n  description: '[Admin Komutu]',\r\n  usage: 'gold-al <ID>'\r\n};\r\n\r\n ----------------------------------------------------------------------------------------------------------------------------------------------------------------------\r\n\r\n\r\n                                                                                GOLD-VER KOMUTU \r\n\r\n\r\nconst db = require('quick.db')\r\nconst Discord = require('discord.js')\r\nconst client = new Discord.Client();\r\nexports.run = async (bot, message, args) => {\r\n\r\n  if (message.author.id !== 'SAHIP ID') return;\r\n  let prex = args[0]\r\n  if (!prex) return message.channel.send('Bir kullanıcının IDsini girmelisin?')\r\n  \r\n  db.set(`prexgold${prex}`, 'gold')\r\n  \r\n  message.channel.send(`**${prex}** IDli kullanıcı artık gold üye oldu!`)\r\n}\r\nexports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: [\"gold-ver\"],\r\n  permLevel: 0\r\n};\r\nexports.help = {\r\n  name: 'gold-ver',\r\n  description: '[Admin Komutu]',\r\n  usage: 'gold-ver <ID>'\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/11/2023"
+            },
+            "Reklam-Engel": {
+                "isim": "Reklam-Engel",
+                "id": "l2PWxiLf8P",
+                "desc": " Ayarlamalı Reklam Engel",
+                "modules": [
+                    "yok"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/852537099722948628/0b97b7f144be7a0ea85868ea874b78f5.png",
+                "main_code": "client.on(\"message\", msg => {\r\nlet db = require('quick.db')\r\n let e = db.fetch(`reklamengel_${msg.guild.id}`)\r\nif(e === \"aktif\"){  \r\n      const reklam = [\".com\", \".net\", \".xyz\", \".tk\", \".pw\", \".io\", \".me\", \".gg\", \"www.\", \"https\", \"http\", \".gl\", \".org\", \".com.tr\", \".biz\", \"net\", \".rf.gd\", \".az\", \".party\", \"discord.gg\",];\r\n        if (reklam.some(word => msg.content.includes(word))) {\r\n          try {\r\n            if (!msg.member.hasPermission(\"BAN_MEMBERS\")) {\r\n                  msg.delete();\r\n                         const batusuyar = new Discord.MessageEmbed()\r\n.setColor('RED')\r\n.setTitle(\"Reklam Engel Filtresi\")\r\n.setDescription(`Sunucuda Reklam Engel Filtresi Açık Reklam Yapamazsın <@${msg.authorid}>`)\r\n                         \r\n    \r\n                    return msg.channel.send(batusuyar).then(msg => msg.delete(3000));\r\n   \r\n \r\n  msg.delete(3000);                              \r\n \r\n            }              \r\n          } catch(err) {\r\n            console.log(err);\r\n          }\r\n        }}\r\nelse return;\r\n    });",
+                "komutlar_code": "const Discord = require('discord.js');\r\nconst db = require(\"quick.db\");\r\n //Wynex Code\r\nexports.run = async(client, message, args) => {\r\n  if (!args[0]) return message.channel.send(`Lütfen bir seçenek belirt! (aç/kapat)`)\r\n  if (!message.member.hasPermission('MANAGE_MESSAGES')) return message.channel.send(' Bu komutu kullanmak için **MESAJLARI YÖNET** yetkisine sahip olmalısın!')\r\n \r\n  if (args[0] === 'aç') {\r\n    \r\n    db.set(`reklamengel_${message.guild.id}`, 'aktif')\r\n    message.channel.send(`Reklam engel başarı ile açıldı!`)\r\n \r\n  }\r\n\r\n  \r\n  if (args[0] === 'kapat') {\r\n    \r\n    db.set(`reklamengel_${message.guild.id}`, 'deaktif')\r\n    message.channel.send(`Reklam engel başarı ile kapatıldı!`)\r\n\r\n  }\r\n\r\n}\r\nexports.conf = {\r\n  enabled: true,\r\n  guildOnly: false,\r\n  aliases: ['reklamengel', 'reklam','r-e-reklam-filtre'],\r\n  permLevel: 0,\r\n};\r\n \r\nexports.help = {\r\n  name: 'reklam-engel'\r\n};",
+                "kod_rank": "normal",
+                "k_adi": "Wâsty ★",
+                "date": "1/14/2023"
+            },
+            "Basic Database Module": {
+                "isim": "Basic Database Module",
+                "id": "3TGzkr7nYf",
+                "desc": "Json tabanlı basit bir veritabanı modülü geliştirilerek daha mükemmel hale gelebilir",
+                "modules": [
+                    "fs"
+                ],
+                "icon": "https://cdn.discordapp.com/avatars/715576724674314360/7a944098db65dca083dff293bfdb66d6.png",
+                "main_code": "Birden fazla dosya olduğu için githubdan veriyom direk \r\nhttps://github.com/tunaxz/rolly.db",
+                "komutlar_code": "https://github.com/tunaxz/rolly.db",
+                "kod_rank": "normal",
+                "k_adi": "tunax",
+                "date": "4/2/2023"
+            }
+        }
+    }
+]
